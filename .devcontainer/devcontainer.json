@@ -1,0 +1,44 @@
+{
+  // Environnement du cours « Outils pour le cycle de vie du logiciel » (ING1, UPEC)
+  // Ouvert par GitHub Codespaces ou par VS Code en local (extension Dev Containers + Docker).
+  "name": "Donjon · Java 25 + Maven",
+
+  // Image Linux de base maintenue par l'équipe Dev Containers
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    // JDK 25 (LTS) + Maven, installés via SDKMAN par la feature officielle
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "jdkDistro": "tem",
+      "installMaven": "true"
+    },
+    // Git récent + GitHub CLI (pull requests du TP4, suivi des pipelines au 6A)
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // 2 cœurs suffisent pour les TD et consomment le moins de quota
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven",
+        "eamodio.gitlens",
+        "mhutchie.git-graph"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "files.autoSave": "afterDelay"
+      }
+    }
+  },
+
+  // Télécharge les dépendances dès la création : le premier mvn en TD est instantané
+  "postCreateCommand": "java -version && mvn -v && (test -f pom.xml && mvn -B -q dependency:go-offline || true)"
+}
